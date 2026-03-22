@@ -45,11 +45,33 @@ export const loginUser = async (req, res) => {
 
     res.json({
       message: "Login successfull",
-      user
+      user,
     });
 
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    return res.status(500).json({ error: error.message });
   }
   
+};
+
+export const getAllUsers = async (req, res) => {
+  try {
+    const allUsers = await User.find().sort({ createdAt: -1 });
+
+    if (!allUsers || allUsers.length === 0) {
+      return res.status(404).json({
+        message: "No orders found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "All users details fetched successfully.",
+      allUsers,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Failed to fetch all Users detail",
+      error: error.message,
+    });
+  }
 };

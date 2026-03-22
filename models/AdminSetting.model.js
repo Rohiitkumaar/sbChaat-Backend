@@ -5,11 +5,7 @@ const adminSettingSchema = mongoose.Schema({
     type: Boolean,
     default: true
   },
-  deliveryPincodes: [
-    {
-    type : String
-    }
-  ]
+  deliveryPincodes: [String]
 });
 
 

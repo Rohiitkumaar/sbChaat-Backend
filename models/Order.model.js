@@ -1,31 +1,36 @@
 import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema({
+  orderNumber: {
+    type: String,
+    unique: true,
+  },
+  
   userId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "User"
+    ref: "User",
   },
 
   items: [
     {
       name: String,
       quantity: Number,
-      price: Number
-    }
+      price: Number,
+    },
   ],
 
   totalAmount: {
     type: Number,
-    required: true
+    required: true,
   },
   status: {
     type: String,
-    default: "Placed"
+    default: "pending",
   },
   createdAt: {
     type: Date,
-    default: Date.now
-  }
+    default: Date.now,
+  },
 });
 
 export default mongoose.model("Order", orderSchema);
