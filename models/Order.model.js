@@ -5,7 +5,7 @@ const orderSchema = new mongoose.Schema({
     type: String,
     unique: true,
   },
-  
+
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
@@ -23,6 +23,15 @@ const orderSchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
+  userAddress: {
+    type: String,
+    required: true,
+  },
+  pincode: {
+    type: Number,
+    required: true,
+  },
+
   status: {
     type: String,
     default: "pending",

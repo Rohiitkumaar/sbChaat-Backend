@@ -65,7 +65,8 @@ import Food from "../models/Food.model.js";
 
 export const placeOrder = async (req, res) => {
   try {
-    const { userId, items, pincode, usedReward, isReward } = req.body;
+    const { userId, items, pincode, usedReward, userAddress, isReward } =
+      req.body;
 
     const setting = await AdminSetting.findOne();
 
@@ -131,6 +132,8 @@ export const placeOrder = async (req, res) => {
     const order = new Order({
       orderNumber,
       userId,
+      userAddress,
+      pincode,
       items: updatedItems,
       totalAmount,
     });
