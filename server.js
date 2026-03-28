@@ -49,6 +49,16 @@ app.use("/api/foodItem", foodRouter);
 app.use("/api", forgetPasswordRouter);
 
 
+app.get("/debug", (req, res) => {
+  res.json({
+    EMAIL_USER: process.env.EMAIL_USER ? "✅ loaded" : "❌ missing",
+    EMAIL_PASS: process.env.EMAIL_PASS ? "✅ loaded" : "❌ missing",
+    FRONTEND_URL: process.env.FRONTEND_URL ? "✅ loaded" : "❌ missing",
+    MONGO_URI: process.env.MONGO_DB_URL ? "✅ loaded" : "❌ missing",
+  });
+});
+
+
 app.get("/", (req, res) => {
   res.send("Backend is running.")
 })
