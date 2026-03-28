@@ -54,6 +54,8 @@ router.post("/forgot-password", async (req, res) => {
     res.json({ message: "If that email exists, a reset link was sent." });
   } catch (err) {
     console.error(err);
+    console.error("FORGOT PASSWORD ERROR:", err.message); // add this
+    console.error("FULL ERROR:", err);  
     res.status(500).json({ message: "Server error" });
   }
 });
