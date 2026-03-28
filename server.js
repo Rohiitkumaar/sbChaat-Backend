@@ -6,6 +6,7 @@ import userRoutes from "./routes/userRoutes.js"
 import orderRoutes from "./routes/orderRoutes.js"
 import adminRoutes from "./routes/adminRoutes.js"
 import foodRouter from "./routes/foodRoutes.js";
+import forgetPasswordRouter from "./routes/forgetPasswordRouter.js";
 import { Server } from "socket.io";
 import http from "http"
 
@@ -45,6 +46,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/foodItem", foodRouter);
+app.use("/api/", forgetPasswordRouter);
 
 
 app.get("/", (req, res) => {
