@@ -46,7 +46,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/foodItem", foodRouter);
-app.use("/api/", forgetPasswordRouter);
+app.use("/api", forgetPasswordRouter);
 
 
 app.get("/", (req, res) => {
